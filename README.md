@@ -1,105 +1,73 @@
-<img src="New_Stock_Vision/notebooks/images/logo.png" alt="Logo" width="180"/>
+# StockVision
 
-# StockVision: Forecasting Retail Stock Prices with Prophet and ARIMA
+Time-series study comparing Prophet and ARIMA forecasts for Amazon and Costco stock prices.
 
-StockVision is a time series forecasting project that predicts future stock prices for two major retail companies, Amazon (AMZN) and Costco (COST). We compare two forecasting models, Facebook Prophet and ARIMA, using visualizations, evaluation metrics, and real stock data from 2022 to 2025.
+> Educational project only. This repository does not provide financial advice or a trading strategy.
 
-## Project Goal
+StockVision was developed during AI4ALL Ignite (Summer 2025). It focuses on a question that matters more than producing a single forecast: how do two common forecasting approaches behave on the same historical data and evaluation setup?
 
-Predict short-term stock price movements and compare the performance of two beginner-friendly models:
-- Facebook Prophet, simple and captures trends
-- ARIMA, statistical model for time series patterns
+## Results at a glance
 
-## Dataset
+Evaluation covers historical AMZN and COST data from January 2022 through June 2025.
 
-- Source: World-Stock-Prices-Dataset.csv
-- Tickers used: AMZN (Amazon), COST (Costco)
-- Date range: January 2022 to June 2025
-- Target: Daily closing stock prices
+| Ticker | Model | MAE | RMSE |
+| --- | --- | ---: | ---: |
+| AMZN | Prophet | 37.99 | 57.01 |
+| AMZN | ARIMA | 3.26 | 4.06 |
+| COST | Prophet | 223.02 | 236.57 |
+| COST | ARIMA | 5.34 | 7.16 |
 
-## Steps and Structure
+Under this project's split, horizon, and configuration, ARIMA produced lower error for both tickers. That result is specific to this experiment; it should not be generalized to other assets, market regimes, horizons, or model configurations.
 
-### Data Preprocessing
-- Filtered only AMZN and COST tickers
-- Removed unrelated columns
-- Formatted for Prophet (ds, y)
-- Checked missing values
+## Visual comparison
 
----
+![ARIMA and Prophet comparison](New_Stock_Vision/notebooks/images/comparison_arima_vs_prophet.png)
 
-## Prophet Forecasting
+![MAE and RMSE comparison](New_Stock_Vision/notebooks/images/mae_rmse_barplot.png)
 
-We trained Facebook Prophet separately for Amazon and Costco. We forecasted 365 days into the future and plotted both full forecasts and trends.
+## Workflow
 
-### Example Forecast (Costco)
+1. Load and inspect historical price data.
+2. Prepare model-specific time-series inputs.
+3. Train Prophet and ARIMA baselines.
+4. Generate forecasts over the held-out period.
+5. Compare MAE and RMSE.
+6. Present the outputs in notebooks and a Streamlit interface.
 
-![Prophet Forecast](New_Stock_Vision/notebooks/images/prophet_cost_forecast.png)
+## Repository map
 
----
+```text
+MarketForecastAI/
+└── New_Stock_Vision/
+    ├── Streamlit_app.py        Interactive application
+    ├── requirements.txt       Environment snapshot (see setup note)
+    ├── notebooks/             Exploration, modeling, and evaluation
+    └── data/                  Project datasets
+```
 
-## ARIMA Forecasting
+## Run the Streamlit app
 
-### Example Forecast (Amazon)
+```bash
+git clone https://github.com/Muhammad7839/MarketForecastAI.git
+cd MarketForecastAI
+python -m venv .venv
+source .venv/bin/activate      # Windows: .venv\Scripts\activate
+pip install streamlit pandas prophet
+streamlit run New_Stock_Vision/Streamlit_app.py
+```
 
-<img width="831" height="428" alt="arima" src="https://github.com/user-attachments/assets/839cdb47-42d9-4d47-ab64-b25a2dc62560" />
+## Reproducibility notes
 
-
-For ARIMA, we first checked if the data was stationary, used ADF tests and differencing, then used ACF and PACF to choose (p, d, q) values. We forecasted 30 future days and checked the residuals.
-
-
----
-
-## Model Comparison
-
-We compared Prophet and ARIMA using error metrics and side-by-side plots. ARIMA performed better overall for both stocks.
-
-### Forecast Comparison
-
-![Comparison](New_Stock_Vision/notebooks/images/comparison_arima_vs_prophet.png)
-
-### MAE and RMSE Barplot
-
-![MAE RMSE](New_Stock_Vision/notebooks/images/mae_rmse_barplot.png)
-
----
-
-## Evaluation Metrics
-
-| Ticker | Model   | MAE    | RMSE   |
-|--------|---------|--------|--------|
-| AMZN   | Prophet | 37.99  | 57.01  |
-| AMZN   | ARIMA   | 3.26   | 4.06   |
-| COST   | Prophet | 223.02 | 236.57 |
-| COST   | ARIMA   | 5.34   | 7.16   |
-
----
-
-## Conclusion
-
-- ARIMA outperformed Prophet for both stocks
-- Prophet overpredicted during some periods
-- ARIMA gave more reliable short-term results
-- Each model was trained separately for each ticker to match project instructions
-
----
-
-## Lessons Learned
-
-- ARIMA is better for short-term, small-range predictions
-- Prophet gives more visual insights but can overfit
-- Always check residuals and compare metrics
-
----
-
-## Future Improvements
-
-- Add external factors like inflation or news
-- Try hybrid models (e.g. ARIMA + XGBoost)
-- Deploy with Streamlit for interactive use
-
----
+- The committed requirements snapshots do not currently declare every dependency used by the Streamlit app. The command above installs the app's direct runtime imports; use an isolated environment and review the notebooks before reproducing the full research workflow.
+- Review the notebooks for preprocessing, evaluation, and chart generation.
+- Forecast metrics are sensitive to the train/test split and forecast horizon.
+- Market prices are non-stationary and affected by events not represented in historical price alone.
+- A stronger follow-up would add walk-forward validation, uncertainty calibration, and additional baselines.
 
 ## Team
 
-Muhammad I., Dieunie G., Pallavi P.  
-AI4ALL Ignite Program, Summer 2025
+- Muhammad A. Imran
+- Dieunie Gousse
+- Pallavi V.
+
+Developed through AI4ALL Ignite, Summer 2025.
